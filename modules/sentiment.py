@@ -1,5 +1,10 @@
 import nltk
-nltk.download('vader_lexicon')
+from nltk.data import find
+
+try:
+    find("sentiment/vader_lexicon.zip")
+except LookupError:
+    nltk.download("vader_lexicon", quiet=True)
 
 from nltk.sentiment import SentimentIntensityAnalyzer
 
